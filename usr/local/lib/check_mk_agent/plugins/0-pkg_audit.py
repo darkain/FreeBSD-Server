@@ -6,11 +6,20 @@ import sys
 import json
 import subprocess
 
+IGNORE_LIST = ['python312', ]
+
 print('<<<local:sep(0)>>>')
 
 out		= subprocess.run(['/usr/local/sbin/pkg', 'audit', '--raw=json-compact', '-q'], capture_output=True, text=True)
 data	= json.loads(out.stdout)
-count	= data.get("pkg_count", 0)
+
+# Filter out any package found in IGNORE_LIST
+filtered_packages = [
+	pkg for pkg in data.get("packages", {}).keys()
+	if pkg not in IGNORE_LIST
+]
+
+count	= count = len(filtered_packages)
 
 if count > 0:
 	packages = ", ".join(data.get("packages", {}).keys())
