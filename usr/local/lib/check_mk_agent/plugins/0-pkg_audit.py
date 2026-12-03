@@ -22,7 +22,7 @@ filtered_packages = [
 count	= count = len(filtered_packages)
 
 if count > 0:
-	packages = ", ".join(data.get("packages", {}).keys())
+	packages = ", ".join(filtered_packages)
 	sys.stdout.write(f"1 Audit issues={count} Pkg: {packages} vulnerable\n")
 else:
 	sys.stdout.write("0 Audit issues=0 OK\n")
