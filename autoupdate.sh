@@ -4,7 +4,7 @@
 # INSTALL CRON JOB
 if [ "$1" = "install" ]; then
 	echo "INSTALLING!"
-	echo "@daily	root	/bin/sh /vince/autoupdate.sh delay" > /etc/cron.d/autoupdate
+	echo "@daily	root	/bin/sh /vince/autoupdate.sh delay >>/var/log/autoupdate.log 2>&1" > /etc/cron.d/autoupdate
 	exit 0;
 fi
 
