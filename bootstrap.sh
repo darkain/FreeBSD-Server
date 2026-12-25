@@ -144,4 +144,3 @@ fi
 
 # RELOAD CSH CONFIG FOR OMG COLOURZ!
 chsh -s /bin/csh root
-exec tcsh
