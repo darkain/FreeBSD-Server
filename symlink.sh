@@ -28,5 +28,5 @@ done
 if [ ! -L "/etc/ssh/sshd_config" ]; then
 	! rm /etc/ssh/sshd_config 2>/dev/null
 	ln -s /vince/etc/ssh/sshd_config /etc/ssh/
-	service sshd restart
+	service sshd restart || true
 fi
