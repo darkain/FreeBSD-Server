@@ -89,8 +89,6 @@ fi
 
 
 # ENABLE SSH
-! rm /etc/ssh/sshd_config 2>/dev/null
-ln -s /vince/etc/ssh/sshd_config /etc/ssh/
 if [ `uname` = 'Linux' ]; then
 	if [ "`systemctl | grep sshd.service`" != '' ]; then
 		systemctl enable sshd
@@ -104,13 +102,11 @@ elif [ `uname -i` != 'FREENAS64' -a `uname -i` != 'TRUENAS' ]; then
 		echo 'SSH handled by OPNsense UI'
 	else
 		sysrc 'sshd_enable=YES'
-		service sshd stop
-		service sshd start
+		service sshd restart || service sshd start
 	fi
 elif [ `sysctl -n security.jail.jailed` = 1 ]; then
 	sysrc 'sshd_enable=YES'
-	service sshd stop
-	service sshd start
+	service sshd restart || service sshd start
 fi
 
 
