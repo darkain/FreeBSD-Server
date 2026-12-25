@@ -1,4 +1,7 @@
-#!/bin/sh -e
+#!/bin/sh
+
+set +e
+set -x
 
 # PREP DIRECTORIES
 mkdir -p /root/.ssh
