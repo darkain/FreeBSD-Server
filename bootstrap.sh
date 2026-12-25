@@ -1,7 +1,5 @@
-#!/bin/sh
+#!/bin/sh -e
 
-set +e
-set -x
 
 # PREP DIRECTORIES
 mkdir -p /root/.ssh
@@ -84,7 +82,7 @@ sh symlink.sh
 
 # INSTALL OPEN-VM-TOOLS
 if [ `sysctl -n security.jail.jailed` = 0 ]; then
-	hv_vendor=$(sysctl -n hw.hv_vendor 2>/dev/null)
+	hv_vendor=$(sysctl -n hw.hv_vendor 2>/dev/null || true)
 	if [ -n "$hv_vendor" ] && echo "$hv_vendor" | grep -qi 'vmware'; then
 		echo "Enabling open-vm-tools"
 		sh vmware.sh
