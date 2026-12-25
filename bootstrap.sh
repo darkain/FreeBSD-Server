@@ -83,6 +83,7 @@ sh symlink.sh
 if [ `sysctl -n security.jail.jailed` = 0 ]; then
 	hv_vendor=$(sysctl -n hw.hv_vendor 2>/dev/null)
 	if [ -n "$hv_vendor" ] && echo "$hv_vendor" | grep -qi 'vmware'; then
+		echo "Enabling open-vm-tools"
 		sh vmware.sh
 	fi
 fi
@@ -91,9 +92,11 @@ fi
 # ENABLE SSH
 if [ `uname` = 'Linux' ]; then
 	if [ "`systemctl | grep sshd.service`" != '' ]; then
+		echo "Enabling SSH via systemctl"
 		systemctl enable sshd
 		systemctl restart sshd
 	elif [ "`systemctl | grep ssh.service`" != '' ]; then
+		echo "Enabling SSH via systemctl"
 		systemctl enable ssh
 		systemctl restart ssh
 	fi
@@ -101,10 +104,12 @@ elif [ `uname -i` != 'FREENAS64' -a `uname -i` != 'TRUENAS' ]; then
 	if [ `which opnsense-version 2>/dev/null` ]; then
 		echo 'SSH handled by OPNsense UI'
 	else
+		echo "Enabling SSH via sysrc/service"
 		sysrc 'sshd_enable=YES'
 		service sshd restart || service sshd start
 	fi
 elif [ `sysctl -n security.jail.jailed` = 1 ]; then
+	echo "Enabling SSH via sysrc/service"
 	sysrc 'sshd_enable=YES'
 	service sshd restart || service sshd start
 fi
@@ -113,6 +118,7 @@ fi
 # ENABLE AUTO-TRIM ON ALL ZPOOLS
 if [ `which zpool 2>/dev/null` ]; then
 	zpool list -Ho name | while read line; do
+		echo "Enabling autotrim"
 		zpool set autotrim=on $line
 	done
 fi
